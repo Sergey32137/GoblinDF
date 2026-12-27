@@ -4,7 +4,7 @@
 
 GoblinDF is an add-on for [GPU4PySCF](https://github.com/pyscf/gpu4pyscf). It makes density-fitted DFT energies and gradients up to 2.3 times faster on consumer NVIDIA cards and gives the same answer as ordinary double precision to within about 10⁻⁹ Eh in our tests. It does not modify GPU4PySCF or PySCF.
 
-Made at Drunk Goblin Labs, a home laboratory. We needed it for our own chemistry and could not justify a data-centre GPU.
+Made at Drunk Goblin Labs, a home laboratory. We needed it for our own chemistry and could not justify a data-center GPU.
 
 The Python package and environment are named `mixedprec`.
 
@@ -46,7 +46,7 @@ TeraChem is a commercial program known for fast DFT on consumer GPUs. We compare
 
 **This is not a like-for-like race.** GoblinDF uses density fitting and TeraChem computes the integrals directly; the cards, integration grids and convergence thresholds also differ. Density fitting adds a small error of its own, 0.25 to 0.43 mEh in total energy for these three molecules. The table shows that the speeds are of the same order at this size, and no more than that.
 
-This separate comparison uses Cartesian cc-pVDZ. Its DF and GEMMul8 results were checked against direct FP64 on the same geometries: the table “DF error against our direct FP64” in [BENCHMARKS.md](BENCHMARKS.md) gives |GEMMul8−DF FP64| ≤ 6e-8 Eh. This does not validate the unsupported Cartesian def2-TZVP acceptance path.
+This separate comparison uses Cartesian cc-pVDZ. Its DF and GEMMul8 results were checked against direct FP64 on the same geometries: the table “DF error against our direct FP64” in [BENCHMARKS.md](BENCHMARKS.md) gives |GEMMul8−DF FP64| ≤ 6e-8 Eh. It says nothing about Cartesian def2-TZVP, which remains unsupported.
 
 For larger molecules TeraChem is ahead: density fitting runs out of memory, and this release has no answer to that yet.
 
@@ -60,7 +60,7 @@ We are working on a second part, a fast direct path that does not store density-
 
 NVIDIA has its own library for this kind of calculation, [cuEST](https://developer.nvidia.com/cuest). GPU4PySCF 1.9.4 already contains an interface to it (`gpu4pyscf/lib/cuest_wrapper.py`), so the environment you set up for GoblinDF is a good starting point if you want to try it. It is a separate path, not used by GoblinDF, and we have not tested the two together.
 
-cuEST is not open source. We do not ship it; you install it yourself and accept NVIDIA's licence. We have run it on our own cards. The licence agreement does not allow us to publish the timings without NVIDIA's written permission, so we cannot share them here. We suggest you try it on your own card and your own molecules.
+cuEST is not open source. We do not ship it; you install it yourself and accept NVIDIA's license. We have run it on our own cards. The license agreement does not allow us to publish the timings without NVIDIA's written permission, so we cannot share them here. We suggest you try it on your own card and your own molecules.
 
 ## Is it for you?
 
@@ -76,7 +76,7 @@ cuEST is not open source. We do not ship it; you install it yourself and accept 
 
 ## Install
 
-You need Linux, `git`, [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html), an NVIDIA driver and one NVIDIA GPU with compute capability 7.5 or newer (RTX 20 series or later). Tested with Linux driver **595.112.07**; older drivers were not tested. The installer and `goblindf-check` reject WSL before starting a calculation.
+You need Linux, `git`, [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html), an NVIDIA driver and one NVIDIA GPU with compute capability 7.5 or newer (RTX 20 series or later). Tested with Linux driver **595.112.07**; older drivers were not tested. The installer and `goblindf-check` refuse to run under WSL.
 
 ```bash
 git clone https://github.com/Sergey32137/GoblinDF.git
@@ -141,6 +141,6 @@ Every result in the acceptance suite is compared with plain double precision on 
 
 This project adds a thin layer to other people's work. If you publish results obtained with it, please cite GPU4PySCF, PySCF, GEMMul8 and libxc; references are in [CITATIONS.md](CITATIONS.md).
 
-## Licence
+## License
 
-Apache-2.0. Dependencies keep their own licences, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Apache-2.0. Dependencies keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

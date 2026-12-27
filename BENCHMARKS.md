@@ -6,7 +6,7 @@ All speedups below are ratios within one card and one environment. Times from di
 
 All four acceptance geometries are included in `ref/geom/`.
 
-| name | system | atoms | charge | source and licence |
+| name | system | atoms | charge | source and license |
 |---|---|---:|---:|---|
 | M | MB_2D_p1090_p2300, C4H8N3O3P | 19 | 0 | In-house QM-1/ORCA `job.engrad` geometry; distributed with GoblinDF under Apache-2.0 |
 | B1 | BR_2D_p1a060_p1b030, C5H10N3O6P2 | 26 | −1 | In-house QM-1 reference geometry; distributed with GoblinDF under Apache-2.0 |
@@ -138,9 +138,9 @@ The local calculations read the following Zenodo geometry files directly. The so
 
 ### DF error against our direct FP64
 
-These errors compare approximations, not just GEMMul8 with FP64. `DF−direct` includes density fitting and the auxiliary-basis effect. The signed energy error is in Eh; the gradient error is the maximum absolute component in Eh/bohr. The last two columns isolate GEMMul8 from its paired DF FP64 lane.
+These errors compare approximations, not just GEMMul8 with FP64. `DF−direct` includes density fitting and the auxiliary-basis effect. The signed energy error is in Eh; the gradient error is the maximum absolute component in Eh/bohr. The last two columns isolate GEMMul8 from its paired DF FP64 run.
 
-| system | lane | DF−direct energy | DF−direct max gradient | step (s) | GEMMul8−DF FP64 energy | GEMMul8−DF FP64 max gradient |
+| system | path | DF−direct energy | DF−direct max gradient | step (s) | GEMMul8−DF FP64 energy | GEMMul8−DF FP64 max gradient |
 |---|---|---:|---:|---:|---:|---:|
 | C60 | DF FP64 | +4.282714090e-4 | 1.370769853e-5 | 203.337 | — | — |
 | C60 | DF GEMMul8-14 | +4.282950031e-4 | 1.370766738e-5 | 86.933 | +2.359411155e-8 | 2.322853021e-10 |
@@ -149,11 +149,11 @@ These errors compare approximations, not just GEMMul8 with FP64. `DF−direct` i
 | C46H94 | DF FP64 | −2.689190424e-4 | 2.460289293e-5 | 451.062 | — | — |
 | C46H94 | DF GEMMul8-14 | −2.689181892e-4 | 2.460291471e-5 | 201.424 | +8.531060303e-10 | 7.942890790e-11 |
 
-The corresponding same-DF step gains are 2.339× (C60), 2.864× (taxol), and 2.239× (C46H94), each on RTX 3090 against its own DF FP64 lane.
+The corresponding same-DF step gains are 2.339× (C60), 2.864× (taxol), and 2.239× (C46H94), each on RTX 3090 against its own DF FP64 run.
 
 ### Memory-limited cases
 
-DF-CDERI construction did not fit the tested RTX 3090 24 GB configuration with 16 GB host memory for **valinomycin/cc-pVDZ, C70H142/cc-pVDZ, C94H190/cc-pVDZ, and every cc-pVTZ case**. No FP64-DF or GEMMul8 timing is invented for those failed lanes. Their direct FP64 measurements are retained above. C60, taxol, and C46H94 are the three completed cc-pVDZ/native-auxiliary DF pairs.
+DF-CDERI construction did not fit the tested RTX 3090 24 GB configuration with 16 GB host memory for **valinomycin/cc-pVDZ, C70H142/cc-pVDZ, C94H190/cc-pVDZ, and every cc-pVTZ case**. No FP64-DF or GEMMul8 timing is reported for those cases. Their direct FP64 measurements are retained above. C60, taxol, and C46H94 are the three completed cc-pVDZ/native-auxiliary DF pairs.
 
 Cleaned inputs for these tables are `benchmarks/raw/terachem/comparison.json` and the accompanying gradient `.npy` files. They contain no executable TeraChem code.
 

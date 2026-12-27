@@ -2,7 +2,7 @@
 
 The `mixedprec` Python package accelerates selected FP64 matrix products in closed-shell density-fitted RKS calculations with GPU4PySCF 1.9.4. GEMMul8 emulates those products with INT8 matrix engines; integral evaluation, XC, PCM/SMD, convergence, and unsupported operations remain in their original implementation. GPU4PySCF and PySCF source files are not edited.
 
-The measured K1b energy-plus-gradient gain on an RTX 4060 Ti is **2.119× in gas** and **1.945× with SMD**. Small molecules gain less. A DGEMM benchmark is not an application benchmark: layout copies, integral kernels, diagonalization, solvation, and other non-GEMM work remain in the measured path. See [BENCHMARKS.md](BENCHMARKS.md) for every FP64 reference and the unsuccessful/memory-limited cases.
+The measured K1b energy-plus-gradient gain on an RTX 4060 Ti is **2.119× in the gas phase** and **1.945× with SMD**. Small molecules gain less. A DGEMM benchmark is not an application benchmark: layout copies, integral kernels, diagonalization, solvation, and other non-GEMM work remain in the measured path. See [BENCHMARKS.md](../BENCHMARKS.md) for every FP64 reference and for the cases that ran out of memory.
 
 Drunk Goblin Labs. License: Apache-2.0.
 
@@ -25,7 +25,7 @@ Not supported or not validated: UKS, MGGA, NLC, multi-GPU, other GPU4PySCF versi
 
 All four geometries are included in `ref/geom/`.
 
-| name | system | atoms | charge | source and licence |
+| name | system | atoms | charge | source and license |
 |---|---|---:|---:|---|
 | M | MB_2D_p1090_p2300, C4H8N3O3P | 19 | 0 | In-house QM-1/ORCA `job.engrad` geometry; distributed with GoblinDF under Apache-2.0 |
 | B1 | BR_2D_p1a060_p1b030, C5H10N3O6P2 | 26 | −1 | In-house QM-1 reference geometry; distributed with GoblinDF under Apache-2.0 |
@@ -34,14 +34,14 @@ All four geometries are included in `ref/geom/`.
 
 ## Installation
 
-Prerequisites: Linux, micromamba at `~/.local/bin/micromamba`, git, an NVIDIA driver, and one supported GPU. Tested with Linux driver **595.112.07**; older drivers were not tested. The installer and check command reject WSL before starting a calculation. To install micromamba if it is absent:
+Prerequisites: Linux, micromamba at `~/.local/bin/micromamba`, git, an NVIDIA driver, and one supported GPU. Tested with Linux driver **595.112.07**; older drivers were not tested. The installer and check command refuse to run under WSL. To install micromamba if it is absent:
 
 ```bash
 mkdir -p ~/.local/bin && cd ~/.local
 curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj bin/micromamba
 ```
 
-From the extracted release archive:
+From the repository root:
 
 ```bash
 bash scripts/install.sh
@@ -69,7 +69,7 @@ Only this environment was clean-install tested:
 | NumPy / SciPy | 2.4.6 / 1.17.1 |
 | NVML-Py | 13.620.70 |
 
-No other distribution, driver, or CUDA combination is claimed as tested. Existing benchmark records from RTX 3080 Ti and RTX 3090 cards are reported in `BENCHMARKS.md`; they are not clean-install validations of this archive.
+No other distribution, driver, or CUDA combination is claimed as tested. Existing benchmark records from RTX 3080 Ti and RTX 3090 cards are reported in `BENCHMARKS.md`; they are not clean-install validations of this release.
 
 ## Python use
 
@@ -96,7 +96,7 @@ gradient = grad_object.kernel()
 
 Production settings are 14 fast moduli, a 0.25 GiB GEMMul8 workspace, memory-saving mode, 128-auxiliary K blocks, and a 1280 MiB SCF-lifetime CDERI cache on 8 and 24 GB cards. Use `cderi_cache_mib=0` on the tested 12 GB configuration. The cache is cleared after SCF. Set it to zero whenever other GPU work needs memory.
 
-For a large system with gradients, the memory preflight stops before SCF or full-response gradient work if free memory is insufficient. It requires 5.5 GiB of additional headroom below 10 GiB total memory and 3.0 GiB on larger cards, rather than requiring a percentage of the whole card while SCF objects are alive. A real CUDA out-of-memory error is translated into the same clear `MemoryError`. Its message names `cderi_cache_mib=0`, `workspace_gib=0.25`, freeing GPU memory, and plain FP64. It never substitutes an unreported lane. Statistics include `requested_lane`, `actual_lane`, and `fallback_reason`.
+For a large system with gradients, the memory preflight stops before SCF or full-response gradient work if free memory is insufficient. It requires 5.5 GiB of additional headroom below 10 GiB total memory and 3.0 GiB on larger cards, rather than requiring a percentage of the whole card while SCF objects are alive. A real CUDA out-of-memory error is translated into the same clear `MemoryError`. Its message names `cderi_cache_mib=0`, `workspace_gib=0.25`, freeing GPU memory, and plain FP64. It never switches to another path without reporting it. Statistics include `requested_lane`, `actual_lane`, and `fallback_reason`.
 
 If preloading or a prerequisite fails, the module prints `mixedprec: GEMMul8 unavailable (reason); using plain FP64.` and runs `mf.kernel()` in FP64. Do not set `GEMMUL8_NUM_MOD_D_GEMM=14` globally: that would emulate unrelated DGEMMs.
 
@@ -129,7 +129,7 @@ mixedprec-test
 MIXPREC_TIGHT=1 mixedprec-test
 ```
 
-Production uses `conv_tol=1e-8` and orbital-gradient threshold `1e-4`. Tight tests use `conv_tol=1e-10` and `conv_tol_grad=1e-5` for both lanes. Do not compare different convergence criteria.
+Production uses `conv_tol=1e-8` and orbital-gradient threshold `1e-4`. Tight tests use `conv_tol=1e-10` and `conv_tol_grad=1e-5` for both runs. Do not compare different convergence criteria.
 
 For a targeted subset, set `MIXPREC_TEST_SYSTEMS`, `MIXPREC_TEST_SOLVENTS`, and a distinct `MIXPREC_TEST_TAG`. A subset is not a complete acceptance run. The test selects no persistent CDERI cache on cards with 10–20 GiB total memory; `MIXPREC_CDERI_CACHE_MIB` can override this explicitly.
 

@@ -18,6 +18,6 @@ GoblinDF (the `mixedprec` Python package) is distributed under Apache-2.0. Depen
 
 The release archive does not bundle GEMMul8, GPU4PySCF, PySCF, CuPy, libxc, or NVIDIA libraries. Their source or wheels are fetched during installation.
 
-Benchmark inputs M, B1, and B2 are in-house QM-1/ORCA geometries distributed under the project's Apache-2.0 licence. K1b is cluster 1b (`React_PO_IS_3OH_OS`) from Wang et al., JACS 2026, https://doi.org/10.1021/jacs.6c06167, CC BY 4.0. Their FP64 references are included with this package.
+Benchmark inputs M, B1, and B2 are in-house QM-1/ORCA geometries distributed under the project's Apache-2.0 license. K1b is cluster 1b (`React_PO_IS_3OH_OS`) from Wang et al., JACS 2026, https://doi.org/10.1021/jacs.6c06167, CC BY 4.0. Their FP64 references are included with this package.
 
 The separate published comparison uses geometries, basis files, and TeraChem output data from Wang et al. (2024), archived at https://doi.org/10.5281/zenodo.13328235 under CC BY 4.0. Only cleaned numerical records and gradient arrays needed to reproduce the reported comparison are included; the source XYZ files and TeraChem itself are not included or executed.
