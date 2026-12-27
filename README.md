@@ -6,6 +6,8 @@ GoblinDF is an add-on for [GPU4PySCF](https://github.com/pyscf/gpu4pyscf). It ma
 
 Made at Drunk Goblin Labs, a home laboratory. We needed it for our own chemistry and could not justify a data-center GPU.
 
+The code was written by AI coding agents under human direction. Every number in this repository was measured on our own cards, and each release was checked by an independent reviewer that did not write the code. If you find an error, please tell us.
+
 The Python package and environment are named `mixedprec`.
 
 ## Why it works
