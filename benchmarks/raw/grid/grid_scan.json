@@ -1,0 +1,326 @@
+{
+  "C70H142": [
+    {
+      "radial_angular": [
+        20,
+        50
+      ],
+      "prune": "nwchem_prune",
+      "points": 259584,
+      "points_per_atom": 1224.4528301886792,
+      "fock_cold_s": 2.8726084980298765,
+      "fock_warm_s": 2.5297215550090186,
+      "xc_gradient_s": 8.168594083050266,
+      "electrons": 562.0311969181694,
+      "xc_energy_Eh": -350.15880624739066,
+      "xc_energy_error_Eh": 0.007858020328058046,
+      "electron_error": 0.031096965917868147,
+      "xc_gradient_max_error_Eh_bohr": 0.0014058373760209575,
+      "xc_gradient_rms_error_Eh_bohr": 0.00032512221472776206,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    },
+    {
+      "radial_angular": [
+        35,
+        110
+      ],
+      "prune": "nwchem_prune",
+      "points": 611072,
+      "points_per_atom": 2882.4150943396226,
+      "fock_cold_s": 5.362914989003912,
+      "fock_warm_s": 4.891243840043899,
+      "xc_gradient_s": 14.41692609799793,
+      "electrons": 562.0113597919412,
+      "xc_energy_Eh": -350.15278157757706,
+      "xc_energy_error_Eh": 0.001833350514459653,
+      "electron_error": 0.011259839689728324,
+      "xc_gradient_max_error_Eh_bohr": 0.00037876571982052576,
+      "xc_gradient_rms_error_Eh_bohr": 8.066921567248819e-05,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    },
+    {
+      "radial_angular": [
+        50,
+        194
+      ],
+      "prune": "nwchem_prune",
+      "points": 1403648,
+      "points_per_atom": 6620.981132075472,
+      "fock_cold_s": 10.886571876006201,
+      "fock_warm_s": 9.85306201298954,
+      "xc_gradient_s": 28.135970569041092,
+      "electrons": 562.0005435398388,
+      "xc_energy_Eh": -350.1511175364607,
+      "xc_energy_error_Eh": 0.00016930939807480172,
+      "electron_error": 0.0004435875872559336,
+      "xc_gradient_max_error_Eh_bohr": 9.94632905647573e-05,
+      "xc_gradient_rms_error_Eh_bohr": 2.0627279771284855e-05,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    },
+    {
+      "radial_angular": [
+        75,
+        302
+      ],
+      "prune": "nwchem_prune",
+      "points": 3095296,
+      "points_per_atom": 14600.452830188678,
+      "fock_cold_s": 22.388088743027765,
+      "fock_warm_s": 20.092855811002664,
+      "xc_gradient_s": 56.512074935017154,
+      "electrons": 561.9981969415405,
+      "xc_energy_Eh": -350.1507520774506,
+      "xc_energy_error_Eh": 0.00019614961200886682,
+      "electron_error": 0.00190301071097565,
+      "xc_gradient_max_error_Eh_bohr": 2.7265819607980718e-05,
+      "xc_gradient_rms_error_Eh_bohr": 5.9683056241886564e-06,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    },
+    {
+      "radial_angular": [
+        99,
+        590
+      ],
+      "prune": "nwchem_prune",
+      "points": 6910464,
+      "points_per_atom": 32596.528301886792,
+      "fock_cold_s": 47.27215349301696,
+      "fock_warm_s": 42.12627190997591,
+      "xc_gradient_s": 117.04550614696927,
+      "electrons": 562.0000999522515,
+      "xc_energy_Eh": -350.1509482270626,
+      "xc_energy_error_Eh": 0.0,
+      "electron_error": 0.0,
+      "xc_gradient_max_error_Eh_bohr": 0.0,
+      "xc_gradient_rms_error_Eh_bohr": 0.0,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    }
+  ],
+  "K1b": [
+    {
+      "radial_angular": [
+        20,
+        50
+      ],
+      "prune": "nwchem_prune",
+      "points": 68864,
+      "points_per_atom": 1229.7142857142858,
+      "fock_cold_s": 0.39264730497961864,
+      "fock_warm_s": 0.33550614200066775,
+      "xc_gradient_s": 1.2188670500181615,
+      "electrons": 255.98397696173276,
+      "xc_energy_Eh": -213.33627708304857,
+      "xc_energy_error_Eh": 0.019130812531614083,
+      "electron_error": 0.015986942860962472,
+      "xc_gradient_max_error_Eh_bohr": 0.00353365578126065,
+      "xc_gradient_rms_error_Eh_bohr": 0.000671479829018612,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    },
+    {
+      "radial_angular": [
+        35,
+        110
+      ],
+      "prune": "nwchem_prune",
+      "points": 160768,
+      "points_per_atom": 2870.8571428571427,
+      "fock_cold_s": 0.7626523539656773,
+      "fock_warm_s": 0.6510327989817597,
+      "xc_gradient_s": 2.3407732780324295,
+      "electrons": 255.99949657629574,
+      "xc_energy_Eh": -213.31724395992822,
+      "xc_energy_error_Eh": 9.768941126253594e-05,
+      "electron_error": 0.00046732829798656894,
+      "xc_gradient_max_error_Eh_bohr": 0.0009573982252277652,
+      "xc_gradient_rms_error_Eh_bohr": 0.00014193250686258434,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    },
+    {
+      "radial_angular": [
+        50,
+        194
+      ],
+      "prune": "nwchem_prune",
+      "points": 367104,
+      "points_per_atom": 6555.428571428572,
+      "fock_cold_s": 1.4879958090023138,
+      "fock_warm_s": 1.316401780990418,
+      "xc_gradient_s": 4.639678092033137,
+      "electrons": 256.0000359104298,
+      "xc_energy_Eh": -213.3171586827202,
+      "xc_energy_error_Eh": 1.2412203233225227e-05,
+      "electron_error": 7.200583607414046e-05,
+      "xc_gradient_max_error_Eh_bohr": 0.0002256199176501883,
+      "xc_gradient_rms_error_Eh_bohr": 4.370385430892949e-05,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    },
+    {
+      "radial_angular": [
+        75,
+        302
+      ],
+      "prune": "nwchem_prune",
+      "points": 807680,
+      "points_per_atom": 14422.857142857143,
+      "fock_cold_s": 3.0267240260145627,
+      "fock_warm_s": 2.6610119569813833,
+      "xc_gradient_s": 9.227777655003592,
+      "electrons": 256.0000775138334,
+      "xc_energy_Eh": -213.31717968537203,
+      "xc_energy_error_Eh": 3.341485506780373e-05,
+      "electron_error": 0.00011360923966208247,
+      "xc_gradient_max_error_Eh_bohr": 8.776035019948322e-05,
+      "xc_gradient_rms_error_Eh_bohr": 1.857828088065093e-05,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    },
+    {
+      "radial_angular": [
+        99,
+        590
+      ],
+      "prune": "nwchem_prune",
+      "points": 1795840,
+      "points_per_atom": 32068.571428571428,
+      "fock_cold_s": 6.269585617992561,
+      "fock_warm_s": 5.527318245032802,
+      "xc_gradient_s": 18.998179026995786,
+      "electrons": 255.99996390459373,
+      "xc_energy_Eh": -213.31714627051696,
+      "xc_energy_error_Eh": 0.0,
+      "electron_error": 0.0,
+      "xc_gradient_max_error_Eh_bohr": 0.0,
+      "xc_gradient_rms_error_Eh_bohr": 0.0,
+      "phase_calls": {
+        "scf_j": 0,
+        "scf_k": 0,
+        "fock_xc": 2,
+        "gradient_xc": 1
+      },
+      "gpu_bus_id": 1,
+      "environment": {
+        "gpu4pyscf": "1.9.4",
+        "pyscf": "2.15.1",
+        "cupy": "14.3.0",
+        "cuda_runtime": 12090
+      },
+      "init_guess": "minao"
+    }
+  ]
+}

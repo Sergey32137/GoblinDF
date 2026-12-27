@@ -1,0 +1,6 @@
+GoblinDF
+Copyright 2026 Drunk Goblin Labs
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This distribution contains adapted GPU4PySCF routines. Their Apache-2.0 attribution is retained in mixedprec/gemmul8.py and mixedprec/gemmul8_gradient.py. See THIRD_PARTY_NOTICES.md for other dependencies and benchmark-data sources.

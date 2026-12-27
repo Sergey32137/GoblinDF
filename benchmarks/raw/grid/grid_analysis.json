@@ -1,0 +1,14 @@
+{
+  "C70H142": {
+    "fock_slope_s_per_point": 5.933301986892241e-06,
+    "fock_intercept_s": 1.326365399731419,
+    "gradient_slope_s_per_point": 1.6336944066065693e-05,
+    "gradient_intercept_s": 4.732070627273725
+  },
+  "K1b": {
+    "fock_slope_s_per_point": 2.994112086384564e-06,
+    "fock_intercept_s": 0.18186915097246373,
+    "gradient_slope_s_per_point": 1.0238715019213408e-05,
+    "gradient_intercept_s": 0.7317531859110616
+  }
+}
