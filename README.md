@@ -75,7 +75,7 @@ cuEST is not open source. We do not ship it; you install it yourself and accept 
 - open-shell systems, meta-GGA functionals or nonlocal correlation;
 - Cartesian def2-TZVP: that path produced a 0.31 Eh error and is not supported. Use spherical functions, `cart=False`. The separate cc-pVDZ comparison is described above;
 - several GPUs;
-- Windows: this release is for Linux only. Native Windows cannot work (bash installer, `LD_PRELOAD`). One WSL2 trial (Windows 11, RTX 4060, driver 610.88) installed cleanly but stock GPU4PySCF 1.9.4 crashed in libxc before GoblinDF was involved; the cause is unknown, so WSL2 is not supported either; see [docs/WINDOWS.md](docs/WINDOWS.md);
+- Windows: this release is for Linux only. Native Windows cannot work (bash installer, `LD_PRELOAD`). Two WSL2 trials on the same machine (Windows 11, RTX 4060; driver 610.88 with CUDA 13.3, then driver 621.47 with CUDA 13.5) gave the same result: stock GPU4PySCF 1.9.4 crashed in libxc before GoblinDF was involved. Updating the driver did not help; the cause is unknown, so WSL2 is not supported either; see [docs/WINDOWS.md](docs/WINDOWS.md);
 - large molecules. The largest we have run with this release has 1185 basis functions, on a 24 GB card; at 1620 functions density fitting ran out of memory.
 
 ## Install
