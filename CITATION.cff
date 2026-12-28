@@ -8,6 +8,7 @@ authors:
     affiliation: "Drunk Goblin Labs"
     orcid: "https://orcid.org/0009-0002-9972-2291"
 version: "1.0.3"
+doi: 10.5281/zenodo.25701737
 license: Apache-2.0
 repository-code: "https://github.com/Sergey32137/GoblinDF"
 abstract: >-

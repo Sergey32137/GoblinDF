@@ -1,5 +1,7 @@
 # GoblinDF
 
+[![DOI](https://zenodo.org/badge/github/1513179451.svg)](https://doi.org/10.5281/zenodo.25701737)
+
 **A free, open-source alternative to TeraChem for small and medium-sized molecules, on the gaming card you already own.**
 
 GoblinDF is an add-on for [GPU4PySCF](https://github.com/pyscf/gpu4pyscf). It makes density-fitted DFT energies and gradients up to 2.3 times faster on consumer NVIDIA cards and gives the same answer as ordinary double precision to within about 10⁻⁹ Eh in our tests. It does not modify GPU4PySCF or PySCF.
