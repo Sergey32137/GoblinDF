@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use GoblinDF in your research, please cite this software and the applicable dependencies listed in CITATIONS.md."
+type: software
+title: "GoblinDF — GPU-Accelerated Quantum Chemistry on Consumer Graphics Cards"
+authors:
+  - family-names: "Popov"
+    given-names: "Sergey"
+    affiliation: "Drunk Goblin Labs"
+    orcid: "https://orcid.org/0009-0002-9972-2291"
+version: "1.0.3"
+license: Apache-2.0
+repository-code: "https://github.com/Sergey32137/GoblinDF"
+abstract: >-
+  GoblinDF is an add-on for GPU4PySCF that accelerates density-fitted
+  restricted Kohn-Sham density functional theory calculations on consumer
+  NVIDIA GPUs. It uses GEMMul8 for selected matrix products in energy
+  and analytical gradient calculations.
